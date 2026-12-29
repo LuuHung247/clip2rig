@@ -17,10 +17,13 @@ updates:
     schedule: {interval: weekly}
     cooldown: {default-days: 7, semver-major-days: 14}
     groups:
-      npm: {patterns: ["*"]}
+      npm: {patterns: ["*"], update-types: [minor, patch]}
   - package-ecosystem: docker
     directory: /
     schedule: {interval: weekly}
     cooldown: {default-days: 7}
     groups:
       docker: {patterns: ["*"]}
+    ignore:       # the model packages are built for this Python; Node stays on its long-term line
+      - {dependency-name: python, update-types: ["version-update:semver-major", "version-update:semver-minor"]}
+      - {dependency-name: node, update-types: ["version-update:semver-major"]}

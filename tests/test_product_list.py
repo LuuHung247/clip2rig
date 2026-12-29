@@ -220,6 +220,17 @@ class Start(Base):
 
 
 class Together(Base):
+    def test_a_job_deleted_while_it_is_read(self):
+        self.add("old", createdAt=None)
+        real = job_records.restore_main
+
+        def restore(folder, *args):
+            shutil.rmtree(folder)
+            return real(folder, *args)
+
+        with mock.patch.object(job_records, "restore_main", restore):
+            self.assertGreater(job_records.disk_job("old", wait=False)["createdAt"], 0)
+
     def test_calls_at_the_same_time(self):
         for number in range(30):
             self.add(f"job{number}", createdAt=number)

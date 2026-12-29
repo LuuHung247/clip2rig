@@ -122,6 +122,7 @@ def disk_job(job_id, wait=True):
     # Uploaded and prepared but never run: listed, so that it can be opened again.
     run = (folder / "rig.json").is_file() and (folder / "skeleton.moho").is_file()
     try:
+        written = meta_path.stat().st_mtime     # asked here: the folder may be deleted while the rest is read
         meta = json.loads(reading.retried(lambda: meta_path.read_text(encoding="utf-8"), meta_path))
     except OSError as error:
         reading.failed(error)
@@ -158,7 +159,7 @@ def disk_job(job_id, wait=True):
         "appliedPersonSeq": meta.get("appliedPersonSeq"),
         **{name: meta[name] for name in ("donePersonPoints", "pointsSetAside") if meta.get(name)},
         "stages": meta.get("stages", []),
-        "createdAt": meta.get("createdAt") or meta_path.stat().st_mtime,
+        "createdAt": meta.get("createdAt") or written,
     }
 
 

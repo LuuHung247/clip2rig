@@ -34,7 +34,8 @@ class Fixture(Base):
         for target, name, stand_in in (
                 (job_line.executor, "submit", lambda run, *args: self.queue.append((run, args))),
                 (job_runs, "run_job", self.tracked), (check_runs, "check_scene", mock.Mock()),
-                (question_api, "cast_view", mock.Mock()), (camera_jobs.cameras, "start", mock.Mock())):
+                (question_api, "cast_view", mock.Mock()), (camera_jobs.cameras, "start", mock.Mock()),
+                (cast_scanning, "fill_shown_later", mock.Mock())):      # a thread that outlives the test
             patch = mock.patch.object(target, name, stand_in)
             patch.start()
             self.addCleanup(patch.stop)
