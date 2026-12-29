@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "name": "fixture",
+      "path": "/",
+      "heading": "Test harness check",
+      "steps": [
+        { "action": "fill", "target": { "role": "textbox", "name": "Email" }, "value": "demo@example.com" },
+        { "action": "press", "target": { "role": "button", "name": "Send request" }, "value": "Enter", "expect": { "target": { "role": "status" }, "text": "Request received" } }
+      ]
+    }
+  ]
+}

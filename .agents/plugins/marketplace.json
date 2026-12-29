@@ -1,0 +1,12 @@
+{
+  "name": "clip2rig",
+  "interface": { "displayName": "clip2rig" },
+  "plugins": [
+    {
+      "name": "clip2rig",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

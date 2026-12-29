@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!docker/
+!docker/fetch_pose_models.py
+!ui/
+!ui/package.json
+!ui/package-lock.json
+!ui/.npmrc

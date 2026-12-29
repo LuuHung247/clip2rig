@@ -1,0 +1,54 @@
+name: clip2rig
+
+services:
+  api:
+    build:
+      context: .
+      target: api-dev
+    user: "${RIG_UID:-1000}:${RIG_GID:-1000}"
+    init: true
+    # Set here as well as in the Dockerfile, so that an image built before runs this tree.
+    working_dir: /workspace/clip2rig
+    environment:
+      CLIP2RIG_MODELS: /opt/rig-models
+      CLIP2RIG_LOCOTRACK: /opt/locotrack
+      CLIP2RIG_HOST: 0.0.0.0
+      CLIP2RIG_RELOAD: "${CLIP2RIG_RELOAD:-1}"
+      # more threads make the camera solver's small systems slower, not faster
+      OPENBLAS_NUM_THREADS: "4"
+    volumes:
+      - .:/workspace/clip2rig
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:7840/api/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    # A file that grows in memory ends the server, not the computer.
+    mem_limit: "${RIG_MEMORY:-16g}"
+    memswap_limit: "${RIG_MEMORY:-16g}"
+    pids_limit: 2048
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  ui:
+    build:
+      context: .
+      target: ui-dev
+    init: true
+    environment:
+      CLIP2RIG_API_URL: http://api:7840
+    volumes:
+      - ./ui:/app/ui
+      - ui_dependencies:/app/ui/node_modules
+    ports:
+      - "127.0.0.1:${CLIP2RIG_UI_PORT:-5173}:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+volumes:
+  ui_dependencies:

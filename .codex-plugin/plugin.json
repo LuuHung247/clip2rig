@@ -1,0 +1,28 @@
+{
+  "name": "clip2rig",
+  "version": "0.1.0",
+  "description": "Turn a film clip with cuts and several people into editable motion and camera for Blender, with every guess marked. Needs the clip2rig server on this machine.",
+  "author": { "name": "clip2rig contributors" },
+  "homepage": "https://github.com/LuuHung247/clip2rig",
+  "repository": "https://github.com/LuuHung247/clip2rig",
+  "license": "Apache-2.0",
+  "keywords": ["motion-capture", "video-to-rig", "bvh", "blender", "animation"],
+  "skills": "./skills/clip2rig/",
+  "mcpServers": {
+    "clip2rig": {
+      "command": "python3",
+      "args": ["tools/rig_mcp.py"],
+      "cwd": ".",
+      "env": { "RIG_API": "http://127.0.0.1:5173" }
+    }
+  },
+  "interface": {
+    "displayName": "clip2rig",
+    "shortDescription": "Video to rig and camera for Blender",
+    "longDescription": "Follows each person through a film clip with cuts, reads joints and camera, marks every guess, and exports for Blender.",
+    "developerName": "clip2rig contributors",
+    "category": "Creativity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Rig the two dancers in dance.mp4 and give me the files for Blender."]
+  }
+}

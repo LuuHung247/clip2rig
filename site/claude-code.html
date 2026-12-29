@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rig a video with Claude Code or Codex | clip2rig</title>
+<meta name="description" content="Motion capture from a video with Claude Code, Codex or any MCP client: install the plugin, ask in plain words, and see what the agent decides and what it may not.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="index.html">clip2rig</a>
+  <nav aria-label="Pages">
+    <a href="video-to-bvh.html">Video to BVH</a>
+    <a href="camera-from-video.html">Camera</a>
+    <a href="claude-code.html" aria-current=page>Claude Code</a>
+    <a href="what-works.html">What works</a>
+    <a href="https://github.com/LuuHung247/clip2rig">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Rig a video with Claude Code</h1>
+<p class="lead">Models follow the people and read the joints. Your agent runs the commands and says who is who, shot by shot, on a few pictures.</p>
+
+<h2>Install the plugin</h2>
+<pre tabindex="0"><code># Claude Code
+claude plugin marketplace add LuuHung247/clip2rig
+claude plugin install clip2rig@clip2rig
+
+# Codex
+codex plugin marketplace add LuuHung247/clip2rig
+codex plugin add clip2rig@clip2rig</code></pre>
+<p>Then ask: <em>“Rig the two dancers in dance.mp4 and give me the files for Blender.”</em></p>
+<p>It brings the skill and an MCP server with 24 tools and no API key. It talks to <a href="https://github.com/LuuHung247/clip2rig#start">the clip2rig server</a> on your machine; it does not install that.</p>
+
+<h2>What the agent does</h2>
+<ol>
+<li>Uploads the video and opens one picture with the people numbered.</li>
+<li>Names them and starts the build. One command waits for tracking, joints, camera and checks.</li>
+<li>Answers what is still open: is this the same person after the cut? Is this doubt a real fault?</li>
+<li>Looks at the comparison film, exports, and tells you what is still in doubt.</li>
+</ol>
+
+<h2>What it may not do</h2>
+<ul>
+<li>Change an answer that a person gave.</li>
+<li>Wave away a fault that blocks the result.</li>
+<li>Guess when a picture does not decide. It says “unsure”, and the question goes to you.</li>
+</ul>
+
+<h2>Few tokens</h2>
+<p>The agent never reads frames one by one. Questions come on contact sheets, so one picture answers several. For a 5-second film of two people the state of the scene is 1 KB of text, and the quality report with 12 doubts is 5 KB and 8 pictures. We have not finished a full token benchmark, so there is no total here.</p>
+<p><a href="https://github.com/LuuHung247/clip2rig/blob/main/AGENTS.md">The page for agents</a> · <a href="https://github.com/LuuHung247/clip2rig/blob/main/skills/clip2rig/SKILL.md">The skill</a></p>
+</main>
+<footer>
+  <p>clip2rig is open source under Apache-2.0. The models it runs have licences of their own: <a href="https://github.com/LuuHung247/clip2rig/blob/main/THIRD_PARTY.md">who made what, and what you may sell</a>.</p>
+  <p>In the films: Rain Rig (CC) Blender Foundation | <a href="https://studio.blender.org">studio.blender.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shaded, posed and rendered by us. Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0. Adventurer by <a href="https://quaternius.com">Quaternius</a>, CC0. Motion from the CMU Graphics Lab Motion Capture Database. Lens and horizon by GeoCalib, Veicht et al., ECCV 2024.</p>
+</footer>
+</body>
+</html>

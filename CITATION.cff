@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use clip2rig, please cite it, and the models it runs (THIRD_PARTY.md)."
+type: software
+title: "clip2rig: open-source video to rig and motion capture for Blender"
+authors:
+  - alias: "LuuHung247"
+license: Apache-2.0
+repository-code: "https://github.com/LuuHung247/clip2rig"
+keywords:
+  - motion capture
+  - markerless mocap
+  - video to rig
+  - camera tracking
+  - BVH
+  - Blender
+  - animation
+  - AI agents
+  - Model Context Protocol

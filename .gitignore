@@ -1,0 +1,16 @@
+.runtime/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.task
+*.mp4
+*.mov
+*.webm
+*.moho

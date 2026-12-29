@@ -1,0 +1,56 @@
+# Dependencies, caches and generated build output
+node_modules/
+.next/
+.nuxt/
+.output/
+dist/
+build/
+out/
+coverage/
+.turbo/
+.vite/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local agent installation, instructions, briefs and working notes
+/.agents/
+/.agent-local/
+/.claude/
+/.codex/
+/docs/
+/references/
+/AGENTS.md
+/CLAUDE.md
+/HANDOFF.md
+/PRODUCT.md
+/DESIGN.md
+/README.md
+/skills.lock.json
+/design-system/
+/.impeccable/
+/.taste-skill/
+
+# Generated browser output, evidence and local visual baselines
+/qa/evidence/
+/qa/__screenshots__/
+/qa/playwright-report/
+/qa/test-results/
+/playwright-report/
+/test-results/
+/artifacts/
+/screenshots/
+/recordings/
+
+# Secrets and machine state
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.local
+*.log
+.DS_Store
+
+# Do not ignore all Markdown or images: content/ and public/ can be build inputs.

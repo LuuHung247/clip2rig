@@ -1,0 +1,20 @@
+clip2rig
+Copyright 2026 The clip2rig authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains code from DAM4SAM (third_party/dam4sam), Apache License 2.0,
+https://github.com/jovanavidenovic/DAM4SAM. That code includes parts of SAM 2
+(Meta Platforms, Inc.), Apache License 2.0, https://github.com/facebookresearch/sam2.
+
+No model weights are part of this repository. They are downloaded when you build the image or run a setup
+script, and each keeps its own licence. Some do not allow commercial use. See THIRD_PARTY.md.
+
+Demo pictures and films (docs/media, site/media, site/files):
+- Character "Rain": Rain Rig (CC) Blender Foundation | studio.blender.org, CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/ (shaded, posed and rendered by the clip2rig authors)
+- Character "Security Bot": Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/ (posed and rendered by the clip2rig authors)
+- Character "Adventurer" by Quaternius, CC0 1.0, https://quaternius.com
+- Motion from the CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu,
+  BVH conversion by B. Hahne (cgspeed.com)

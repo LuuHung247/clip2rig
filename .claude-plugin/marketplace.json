@@ -1,0 +1,13 @@
+{
+  "name": "clip2rig",
+  "owner": { "name": "clip2rig contributors" },
+  "metadata": { "description": "Video to rig and camera for Blender, run by your coding agent" },
+  "plugins": [
+    {
+      "name": "clip2rig",
+      "source": "./",
+      "description": "Turn a film clip with cuts and several people into editable motion and camera for Blender, with every guess marked",
+      "skills": ["./skills/clip2rig"]
+    }
+  ]
+}

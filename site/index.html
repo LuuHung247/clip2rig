@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clip2rig: open-source video to rig and motion capture for Blender</title>
+<meta name="description" content="Rig a whole film for Blender, cuts included: every person keeps one rig, every guess shows. Open-source motion capture run by your coding agent.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="index.html">clip2rig</a>
+  <nav aria-label="Pages">
+    <a href="video-to-bvh.html">Video to BVH</a>
+    <a href="camera-from-video.html">Camera</a>
+    <a href="claude-code.html">Claude Code</a>
+    <a href="what-works.html">What works</a>
+    <a href="https://github.com/LuuHung247/clip2rig">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Open-source video to rig and motion capture for Blender</h1>
+<p class="lead">Rig a whole film, cuts included: every person keeps one rig, every guess shows.</p>
+
+<section class="viewer" id="viewer" aria-label="Result viewer">
+  <div class="panes">
+    <div class="pane"><video id="film" muted loop playsinline preload="auto" aria-label="The film"></video><canvas id="over" aria-hidden="true"></canvas></div>
+    <div class="pane"><canvas id="turn" tabindex="0" role="img" aria-label="The rigs and the camera, seen from outside. Drag or use the arrow keys to turn."></canvas></div>
+  </div>
+  <div class="controls">
+    <button id="play" type="button">Play</button>
+    <button id="rig" type="button" aria-pressed="true">Rig over the film</button>
+    <span id="clips" role="group" aria-label="Film"></span>
+    <span class="frame" id="frame">Loading</span>
+  </div>
+  <div class="sheet">
+    <canvas id="dope" height="150" role="img" aria-label="One row per body part and one column per frame: measured, inferred or missing"></canvas>
+    <input id="time" type="range" min="0" max="0" value="0" aria-label="Frame">
+    <ul class="legend"><li><i class="k-m"></i>measured</li><li><i class="k-i"></i>inferred</li><li><i class="k-x"></i>missing, drawn as a guess</li><li>blank: person not found</li></ul>
+  </div>
+</section>
+<p class="small">Real output, on films we rendered ourselves. Left: the film with its rig. Right: the same rigs and the camera seen from outside; drag to turn. Dashed is guessed. In the film with six shots Ann, Ben and Robo keep their names through every cut; Ann has no rig on 10 frames while Ben hides her, Robo none on 3, and the camera of the last shot could not be solved in this run, so it is held and marked (the tool solves it since). The rigs are flat because this run did not use FAB, the optional model for 3D, whose weights are for non-commercial use only. Nothing was corrected by hand. The tool's own check passed the moving-camera film and left doubts open on the others: 5 with three people, 7 with two.</p>
+<p id="files" class="small"></p>
+
+<h2>What is new</h2>
+<h3>People survive the cuts</h3>
+<p>A film goes in whole and comes out as one scene. Above, Robo is gone in shots 2 and 3 and comes back in shot 4 on the same rig. On films new to the tool the agent got 115 of 117 pairs of person and shot right; both misses were people who look alike.</p>
+<p><img src="media/cut.jpg" width="1284" height="360" loading="lazy" alt="The last frame of shot 2 and the next frame, in shot 3, from another side: Ann and Ben keep their names and rigs."></p>
+<h3>It knows what it guessed</h3>
+<p>Every joint on every frame is marked measured, inferred or missing: in the file, dashed on the picture, and as a keyed bone property in Blender. An export that does not read back to within 1 pixel (at 1080 lines) is refused.</p>
+<p><img src="media/guess.jpg" width="1284" height="480" loading="lazy" alt="Ben is seen from behind, so his right forearm is hidden, and he hides Ann's left one. The rig draws both dashed."></p>
+<h3>Your agent decides, the models look</h3>
+<p>Claude Code or Codex gets a few contact sheets with numbered people and answers short questions. It never watches frames. On a boxing film of 82 shots the models alone left 40 <a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/METHOD.md#what-still-fails">without a rig</a>. After the agent pointed at the fighters, none.</p>
+<h3>The film's camera comes along</h3>
+<p>Pan, tilt and zoom of each shot are solved with the people masked out. One Blender file holds every person, every shot and the camera.</p>
+<h3>Then walk around it</h3>
+<p>With FAB, one command puts everybody, the floor and the film's camera into one 3D scene in metres, so you can set a new camera angle. It lists the frames it had to guess; depth is its weak side.</p>
+<p><img src="media/solid.jpg" width="1932" height="360" loading="lazy" alt="One frame of shot 4: the film, the 3D rigs through the film's camera, and the same moment from the side."></p>
+<p class="note">People who look alike are the limit: 2 of 18 picks were wrong, and in a later set only 1 of 4 such films passed. You get moving skeletons; putting the motion on a character is not part of the tool yet.</p>
+
+<h2>Get your first rig</h2>
+<p>You need Linux, an NVIDIA card with 4 GB, Docker, and about 25 GB of free disk. Once <a href="https://github.com/LuuHung247/clip2rig#start">the server runs</a>:</p>
+<pre tabindex="0"><code>python3 tools/rigctl.py upload dance.mp4 --name dance        # prints a job id
+python3 tools/rigctl.py candidates JOB                       # a picture of the people, numbered, and its frame F
+python3 tools/rigctl.py build JOB Ann=F:1 Ben=F:0            # NAME=FRAME:NUMBER; prints a scene id
+python3 tools/rigctl.py motion-export SCENE --scene --format all --out out/dance</code></pre>
+
+<h2>Read on</h2>
+<ul class="pages">
+  <li><a href="video-to-bvh.html">Video to BVH for Blender</a><span>The two kinds of BVH motion capture file, and which one you want.</span></li>
+  <li><a href="camera-from-video.html">Get the camera out of a video</a><span>Pan, tilt and zoom as keys in Blender, and where it fails.</span></li>
+  <li><a href="claude-code.html">Rig a video with Claude Code</a><span>The skill, the MCP server, and what the agent decides.</span></li>
+  <li><a href="what-works.html">What works and what does not</a><span>Results per kind of film, from 288 of 288 frames down to 35 %.</span></li>
+</ul>
+</main>
+<footer>
+  <p>clip2rig is open source under Apache-2.0. The models it runs have licences of their own: <a href="https://github.com/LuuHung247/clip2rig/blob/main/THIRD_PARTY.md">who made what, and what you may sell</a>.</p>
+  <p>In the films: Rain Rig (CC) Blender Foundation | <a href="https://studio.blender.org">studio.blender.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shaded, posed and rendered by us. Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0. Adventurer by <a href="https://quaternius.com">Quaternius</a>, CC0. Motion from the CMU Graphics Lab Motion Capture Database. Lens and horizon by GeoCalib, Veicht et al., ECCV 2024.</p>
+</footer>
+<script src="viewer.js"></script>
+</body>
+</html>

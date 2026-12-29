@@ -1,0 +1,2011 @@
+{
+ "mime_type": "application/x-vnd.lm_mohodoc",
+ "version": 1040,
+ "major_version": 1,
+ "rev_version": 0,
+ "comment": "",
+ "doc_uuid": "",
+ "created_date": "",
+ "modified_date": "",
+ "project_data": {
+  "width": 720,
+  "height": 1280,
+  "start_frame": 1,
+  "end_frame": 240,
+  "fps": 25.0,
+  "back_color": {
+   "r": 234,
+   "g": 234,
+   "b": 234,
+   "a": 255
+  },
+  "noise_grain": 0,
+  "pixelation": 0,
+  "antialiasing": true,
+  "depth_sort": false,
+  "distance_sort": false,
+  "depth_of_field": false,
+  "focus_distance": 2.0,
+  "focus_range": 1.0,
+  "focus_blur": 0.024691,
+  "global_render_style_fill_style": 0,
+  "global_render_style_line_style": 0,
+  "global_render_style_layer_style": 0,
+  "global_render_style_minimize_randomness": true,
+  "stereo_mode": 0,
+  "stereo_separation": -1.0,
+  "extra_swf_frame": false,
+  "color_palette": ".Default.png",
+  "soundtrack": ""
+ },
+ "thumbnail": "",
+ "styles": [],
+ "layercomps": [],
+ "onions_enabled": false,
+ "onions_sellayer": true,
+ "onions_filled": true,
+ "onions_colored": true,
+ "onions_relative": true,
+ "onions_behind": true,
+ "onions_frame0": -100000,
+ "onions_frame1": -100000,
+ "onions_frame2": -100000,
+ "onions_frame3": -100000,
+ "onions_frame4": -100000,
+ "onions_frame5": -100000,
+ "onions_frame6": -100000,
+ "onions_frame7": -100000,
+ "metadata": {
+  "what": 0,
+  "layerwnd_searchcontext": 5076,
+  "save_time": 0
+ },
+ "action_refs": [],
+ "animated_values": {
+  "camera_track": {
+   "type": "Vec3",
+   "ref": false,
+   "mute": false,
+   "when": [
+    0
+   ],
+   "val": [
+    {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 3.732051
+    }
+   ],
+   "interp": [
+    {
+     "im": 1,
+     "v1": 0.1,
+     "v2": 0.5,
+     "in": 1,
+     "h": 0,
+     "s": false,
+     "t": 0
+    }
+   ]
+  },
+  "camera_zoom": {
+   "type": "Val",
+   "ref": false,
+   "mute": false,
+   "when": [
+    0
+   ],
+   "val": [
+    2.0
+   ],
+   "interp": [
+    {
+     "im": 1,
+     "v1": 0.1,
+     "v2": 0.5,
+     "in": 1,
+     "h": 0,
+     "s": false,
+     "t": 0
+    }
+   ]
+  },
+  "camera_roll": {
+   "type": "Val",
+   "ref": false,
+   "mute": false,
+   "when": [
+    0
+   ],
+   "val": [
+    0.0
+   ],
+   "interp": [
+    {
+     "im": 1,
+     "v1": 0.1,
+     "v2": 0.5,
+     "in": 1,
+     "h": 0,
+     "s": false,
+     "t": 0
+    }
+   ]
+  },
+  "camera_pan_tilt": {
+   "type": "Vec2",
+   "ref": false,
+   "mute": false,
+   "when": [
+    0
+   ],
+   "val": [
+    {
+     "x": 0.0,
+     "y": 0.0
+    }
+   ],
+   "interp": [
+    {
+     "im": 1,
+     "v1": 0.1,
+     "v2": 0.5,
+     "in": 1,
+     "h": 0,
+     "s": false,
+     "t": 0
+    }
+   ]
+  },
+  "timeline_markers": {
+   "type": "String",
+   "ref": false,
+   "mute": false,
+   "when": [
+    -1000000
+   ],
+   "val": [
+    ""
+   ],
+   "interp": [
+    {
+     "im": 1,
+     "v1": 0.1,
+     "v2": 0.5,
+     "in": 1,
+     "h": 0,
+     "s": false,
+     "t": 0
+    }
+   ]
+  }
+ },
+ "layers": [
+  {
+   "type": "BoneLayer",
+   "expanded": true,
+   "group_mask": 0,
+   "depth_sort": false,
+   "distance_sort": false,
+   "layer_ordering": {
+    "type": "String",
+    "ref": false,
+    "mute": false,
+    "when": [
+     0
+    ],
+    "val": [
+     ""
+    ],
+    "interp": [
+     {
+      "im": 1,
+      "v1": 0.1,
+      "v2": 0.5,
+      "in": 1,
+      "h": 0,
+      "s": false,
+      "t": 0
+     }
+    ]
+   },
+   "skeleton": {
+    "type": "Skeleton",
+    "binding_mode": 1,
+    "bones": [
+     {
+      "type": "Bone",
+      "name": "Root",
+      "parent": -1,
+      "angle_control_parent": -1,
+      "angle_control_scale": 1.0,
+      "pos_control_parent": -1,
+      "pos_control_scale": {
+       "x": 1.0,
+       "y": 1.0
+      },
+      "scale_control_parent": -1,
+      "scale_control_scale": 1.0,
+      "selected": false,
+      "hidden": false,
+      "shy": false,
+      "length": 0.0,
+      "strength": 0.0,
+      "ignored_by_ik": false,
+      "physics_radius": -1.0,
+      "physics_return_to_zero": false,
+      "physics_motor_speed": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        0.0
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "bone_tags": 0,
+      "bone_label_showing": false,
+      "bone_enable_arc_solver": false,
+      "physics_torque": 10.0,
+      "physics_lock_tip": false,
+      "offset": {
+       "x": 0.0,
+       "y": 0.0
+      },
+      "fixed_angle": false,
+      "scaling_mode": 0,
+      "squash_stretch_scaling": 1.0,
+      "max_auto_scaling": 1.0,
+      "constraints": false,
+      "min_constraint": -1.22173,
+      "max_constraint": 1.22173,
+      "bone_dynamics": {
+       "type": "Bool",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        false
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "torque_force": 2.0,
+      "spring_force": 2.0,
+      "damping_force": 1.0,
+      "anim_pos": {
+       "type": "Vec2",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        {
+         "x": 0.0,
+         "y": -0.16
+        }
+       ],
+       "interp": [
+        {
+         "im": 0,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "anim_angle": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        0.0
+       ],
+       "interp": [
+        {
+         "im": 0,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "anim_scale": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        1.0
+       ],
+       "interp": [
+        {
+         "im": 0,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "flip_h": {
+       "type": "Bool",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        false
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "flip_v": {
+       "type": "Bool",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        false
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "target_bone": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        -1.0
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "anim_parent": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        -1.0
+       ],
+       "interp": [
+        {
+         "im": 0,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "ik_lock": {
+       "type": "Bool",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        false
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "ik_parent_target": {
+       "type": "Vec2",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        {
+         "x": 0.0,
+         "y": 0.0
+        }
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "ik_global_angle": {
+       "type": "Val",
+       "ref": false,
+       "mute": false,
+       "when": [
+        0
+       ],
+       "val": [
+        0.0
+       ],
+       "interp": [
+        {
+         "im": 1,
+         "v1": 0.1,
+         "v2": 0.5,
+         "in": 1,
+         "h": 0,
+         "s": false,
+         "t": 0
+        }
+       ]
+      },
+      "bone_smartaction_uuid_c": "",
+      "bone_smartaction_uuid_cc": ""
+     }
+    ]
+   },
+   "grandpa_bone": false,
+   "layers": [],
+   "name": "Bones",
+   "uuid": "",
+   "label_col": 0,
+   "quality_flags": 4094,
+   "animated_layer_effects": false,
+   "origin": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "parent_bone": -1,
+   "visible": true,
+   "shown_in_timeline": true,
+   "consolidated_channels": false,
+   "render_only": false,
+   "edit_only": false,
+   "scale_compensation": true,
+   "scale_normalization": 1.0,
+   "rotate_to_follow": false,
+   "face_camera": false,
+   "face_camera_mode": 2,
+   "masking": 0,
+   "mask_expansion": false,
+   "blend_mode": 0,
+   "camera_immune": false,
+   "dof_immune": false,
+   "layer_ref_uuid": "",
+   "layer_ref_fileref": {
+    "relativeTo": "Absolute",
+    "path": ""
+   },
+   "layer_ref_path": "",
+   "layer_ref_same_doc": false,
+   "layer_ref_mod_date": 0,
+   "flexi_bone_subset": "",
+   "flexi_bone_elbow": false,
+   "timing_offset": 0,
+   "follow_layer_uuid": "",
+   "follow_curve": -1,
+   "follow_bending": false,
+   "distortion_layer_uuid": "",
+   "random_num": 28953522,
+   "transforms": {
+    "translation": {
+     "type": "Vec3",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "scale": {
+     "type": "Vec3",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "x": 1.0,
+       "y": 1.0,
+       "z": 1.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "rotation_x": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "rotation_y": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "rotation_z": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "flip_h": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "flip_v": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "shear": {
+     "type": "Vec3",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "following": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "physics_nudge": {
+     "type": "Vec2",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "x": 0.0,
+       "y": 0.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "layer_effects": {
+    "visibility": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      true
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "blur": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "alpha": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      1.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "ambient_occlusion": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "threshold": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "noise": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "pixelation": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "layer_shadow": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "angle": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      5.497787
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "offset": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.033333
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "blur": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.016667
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "expansion": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "color": {
+     "type": "Color",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 0.501961
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "noise_amp": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "noise_scale": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      64.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "threshold": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "clip_to_group": false
+   },
+   "layer_shading": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "angle": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      5.497787
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "offset": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.033333
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "blur": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.066667
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "contraction": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "color": {
+     "type": "Color",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 0.501961
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "noise_amp": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "noise_scale": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      64.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "threshold": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "perspective_shadow": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "blur": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.012346
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "scale": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      1.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "shear": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "color": {
+     "type": "Color",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 0.501961
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "threshold": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "motion_blur": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "sub_frames": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      true
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "frames": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      20.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "skip": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      1.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "alpha_start": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.3
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "alpha_end": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.1
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "radius": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.008333
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "frame_percentage": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      1.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "extended_frames": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.0
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "layer_outline": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "width": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      0.004115
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "color": {
+     "type": "Color",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "r": 0.0,
+       "g": 0.0,
+       "b": 0.0,
+       "a": 1.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "layer_color": {
+    "on": {
+     "type": "Bool",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      false
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "color": {
+     "type": "Color",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "r": 0.388235,
+       "g": 0.709804,
+       "b": 0.87451,
+       "a": 0.501961
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "timeline_markers": {
+    "type": "String",
+    "ref": false,
+    "mute": false,
+    "when": [
+     -1000000
+    ],
+    "val": [
+     ""
+    ],
+    "interp": [
+     {
+      "im": 1,
+      "v1": 0.1,
+      "v2": 0.5,
+      "in": 1,
+      "h": 0,
+      "s": false,
+      "t": 0
+     }
+    ]
+   },
+   "physics": {
+    "enabled": false,
+    "static": false,
+    "sleeping": false,
+    "respawn": 0,
+    "velocity": {
+     "x": 0.0,
+     "y": 0.0
+    },
+    "density": 1.0,
+    "friction": 0.3,
+    "restitution": 0.5,
+    "pivot": false,
+    "enable_motor": false,
+    "motor_speed": {
+     "type": "Val",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      3.141593
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    },
+    "motor_torque": 10000.0,
+    "force_field": false,
+    "force_field_vector": {
+     "type": "Vec2",
+     "ref": false,
+     "mute": false,
+     "when": [
+      0
+     ],
+     "val": [
+      {
+       "x": 0.0,
+       "y": 1.0
+      }
+     ],
+     "interp": [
+      {
+       "im": 1,
+       "v1": 0.1,
+       "v2": 0.5,
+       "in": 1,
+       "h": 0,
+       "s": false,
+       "t": 0
+      }
+     ]
+    }
+   },
+   "actions": [],
+   "layer_user_comments": "",
+   "layer_user_tags": ""
+  }
+ ],
+ "actions_list": [],
+ "documentviewstate": {
+  "DocState_viewportSetting": 1,
+  "DocState_gridOn": false,
+  "DocState_gridStyle": 0,
+  "DocState_gridSize": 20,
+  "DocState_gridSnappingOn": true,
+  "DocState_showOutputOnly": false,
+  "DocState_showVideoSafeZones": false,
+  "DocState_showRuleOfThirds": false,
+  "DocState_viewPortLeftWidthPct": 1.0,
+  "DocState_viewPortTopWidthPct": 1.0,
+  "DocState_zoom0": 1.0,
+  "DocState_viewOffset0": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "DocState_rotation0": 0.0,
+  "DocState_stereo0": false,
+  "DocState_enableOutsideView0": false,
+  "DocState_outsideViewPitch0": 0.0,
+  "DocState_outsideViewYaw0": 0.0,
+  "DocState_outsideViewRadius0": 0.0,
+  "DocState_outsideViewAttn0": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "DocState_zoom1": 0.0,
+  "DocState_viewOffset1": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "DocState_rotation1": 0.0,
+  "DocState_stereo1": false,
+  "DocState_enableOutsideView1": false,
+  "DocState_outsideViewPitch1": 0.0,
+  "DocState_outsideViewYaw1": 0.0,
+  "DocState_outsideViewRadius1": 0.0,
+  "DocState_outsideViewAttn1": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "DocState_zoom2": 0.0,
+  "DocState_viewOffset2": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "DocState_rotation2": 0.0,
+  "DocState_stereo2": false,
+  "DocState_enableOutsideView2": false,
+  "DocState_outsideViewPitch2": 0.0,
+  "DocState_outsideViewYaw2": 0.0,
+  "DocState_outsideViewRadius2": 0.0,
+  "DocState_outsideViewAttn2": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "DocState_zoom3": 0.0,
+  "DocState_viewOffset3": {
+   "x": 0.0,
+   "y": 0.0
+  },
+  "DocState_rotation3": 0.0,
+  "DocState_stereo3": false,
+  "DocState_enableOutsideView3": false,
+  "DocState_outsideViewPitch3": 0.0,
+  "DocState_outsideViewYaw3": 0.0,
+  "DocState_outsideViewRadius3": 0.0,
+  "DocState_outsideViewAttn3": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "DocState_playStart": -1,
+  "DocState_playEnd": -1
+ }
+}

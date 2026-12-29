@@ -1,0 +1,6 @@
+{
+  "why": "javascriptGzipBytes is what is loaded at start: index.html's script and its static imports. It came with the project template, which counted every chunk loaded on demand as if it were loaded at start; those now have their own total, so a screen few people open does not take from the first load.",
+  "javascriptGzipBytes": 122880,
+  "lazyJavascriptGzipBytes": 40960,
+  "cssGzipBytes": 20480
+}

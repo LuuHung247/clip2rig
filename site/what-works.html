@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What works and what does not in video motion capture | clip2rig</title>
+<meta name="description" content="Honest results of clip2rig per kind of film: share of frames that need no fix by hand, from walking and dancing to breakdance and hand-drawn fights.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="index.html">clip2rig</a>
+  <nav aria-label="Pages">
+    <a href="video-to-bvh.html">Video to BVH</a>
+    <a href="camera-from-video.html">Camera</a>
+    <a href="claude-code.html">Claude Code</a>
+    <a href="what-works.html" aria-current=page>What works</a>
+    <a href="https://github.com/LuuHung247/clip2rig">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>What works and what does not</h1>
+<p class="lead">Share of frames where the rig needs no fix by hand. A second AI agent judged each film frame by frame without knowing how it was made.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th></th><th>Film</th><th>Frames right</th></tr>
+<tr><td rowspan="4"><strong>Works well</strong></td><td>One person walking, camera circles around</td><td class="num">288 of 288</td></tr>
+<tr><td>Three dancers, seen in full</td><td class="num">98.6 %</td></tr>
+<tr><td>Two boxers sparring, with cuts</td><td class="num">96 % and 99 %</td></tr>
+<tr><td>Parkour</td><td class="num">about 94 %</td></tr>
+<tr><td rowspan="3"><strong>Needs repair</strong></td><td>Two dancers who hold each other and turn</td><td class="num">82 % and 84 %</td></tr>
+<tr><td>Staged fight of three, many cuts</td><td class="num">70 to 86 %</td></tr>
+<tr><td>3D cartoon, five people close together</td><td class="num">68 %, one of them 28 %</td></tr>
+<tr><td rowspan="2"><strong>Do not try</strong></td><td>Breakdance on the floor, spins, upside down</td><td class="num">53 %</td></tr>
+<tr><td>Hand-drawn sword fight</td><td class="num">35 %</td></tr>
+</table></div>
+<p>All these runs used FAB, which may not be used for work that is sold. A second reader without that limit is planned, but not there yet. We have not measured how much worse the results are without FAB. Most of these films were also used while building the tool, so expect less on yours.</p>
+
+<h2>Where it breaks</h2>
+<p>We took one boxing clip apart: 82 shots, hard poses, very fast cutting. An independent judge counted arms and legs.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>The body is</th><th>Limb joints right</th></tr>
+<tr><td>standing</td><td class="num">85 of 112</td></tr>
+<tr><td>lying</td><td class="num">25 of 35</td></tr>
+<tr><td>crouching</td><td class="num">8 of 16</td></tr>
+<tr><td>in a clinch</td><td class="num">1 of 17</td></tr>
+<tr><td>only partly in the picture</td><td class="num">2 of 29</td></tr>
+<tr><td>upside down</td><td class="num">0 of 19</td></tr>
+</table></div>
+<p>Plan to pose such shots by hand. Smoothing does not help, because the reading is wrong for many frames in a row.</p>
+
+<h2>3D and travelling cameras</h2>
+<p>The 3D export is younger and weaker, above all in depth: <a href="video-to-bvh.html">the errors</a>. It can also lose a camera that travels.</p>
+
+<h2>What we tried and dropped</h2>
+<p>About thirty ideas that did not work, each with its result, are in <a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/WHAT-FAILED.md">WHAT-FAILED.md</a>.</p>
+</main>
+<footer>
+  <p>clip2rig is open source under Apache-2.0. The models it runs have licences of their own: <a href="https://github.com/LuuHung247/clip2rig/blob/main/THIRD_PARTY.md">who made what, and what you may sell</a>.</p>
+  <p>In the films: Rain Rig (CC) Blender Foundation | <a href="https://studio.blender.org">studio.blender.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shaded, posed and rendered by us. Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0. Adventurer by <a href="https://quaternius.com">Quaternius</a>, CC0. Motion from the CMU Graphics Lab Motion Capture Database. Lens and horizon by GeoCalib, Veicht et al., ECCV 2024.</p>
+</footer>
+</body>
+</html>

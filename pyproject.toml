@@ -1,0 +1,19 @@
+[tool.ruff]
+target-version = "py313"
+extend-exclude = ["third_party"]
+
+# Faults, not style. The F4, F841 and B rules left out fire all over the code that is already here.
+[tool.ruff.lint]
+select = [
+    "E9", "F", "B",
+    "S102", "S105", "S106", "S107", "S113", "S301", "S307", "S501", "S502", "S506", "S602", "S605",
+]
+ignore = ["F401", "F402", "F841", "B007", "B008", "B018", "B023", "B031", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Names bound by an earlier turn of the loop.
+"tests/test_scene_build.py" = ["F821"]
+"tools/camera_cuts.py" = ["F821"]
+# Pickles that the same program wrote.
+"clip2rig/product_list.py" = ["S301"]
+"tools/camera_bench.py" = ["S301"]

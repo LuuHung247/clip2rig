@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "name": "clip2rig",
+      "path": "/",
+      "heading": "Films",
+      "steps": [
+        {
+          "action": "fill",
+          "target": { "role": "searchbox", "name": "Search by name" },
+          "value": "no film has this name",
+          "expect": { "target": { "role": "region", "name": "Film list" }, "text": "No film has that name." }
+        }
+      ]
+    }
+  ]
+}

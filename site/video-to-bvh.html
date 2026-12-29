@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to BVH motion capture for Blender | clip2rig</title>
+<meta name="description" content="Turn one video into BVH motion capture files for Blender with an open-source tool: one file per person, 2D or 3D, with the commands and the measured errors.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="index.html">clip2rig</a>
+  <nav aria-label="Pages">
+    <a href="video-to-bvh.html" aria-current=page>Video to BVH</a>
+    <a href="camera-from-video.html">Camera</a>
+    <a href="claude-code.html">Claude Code</a>
+    <a href="what-works.html">What works</a>
+    <a href="https://github.com/LuuHung247/clip2rig">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Video to BVH for Blender</h1>
+<p class="lead">clip2rig writes one BVH motion capture file per person. There are two kinds. Pick the right one first.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>You want</th><th>Take</th><th>Needs</th></tr>
+<tr><td>A 3D character, seen from any side</td><td><code>tools/motion3d</code>: joints in centimetres, floor at 0, plus a camera file in the same space</td><td>FAB, an optional model. Its weights are for <strong>non-commercial use only</strong></td></tr>
+<tr><td>2D or cut-out animation, seen from the film's camera</td><td><code>motion-export --format bvh</code>: a flat skeleton, as on the picture</td><td>nothing more</td></tr>
+</table></div>
+
+<h2>The flat one</h2>
+<pre tabindex="0"><code>python3 tools/rigctl.py motion-export SCENE --scene --format bvh --out dance.zip</code></pre>
+<p>Several people come as a zip with one file each. A list beside them names the bones that are guesses, because BVH has no place to say so.</p>
+
+<h2>The 3D one</h2>
+<p>Four commands on people that are already followed. <a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/fab.md">Get the FAB files</a> first.</p>
+<pre tabindex="0"><code>C=clip2rig-api-1; DIR=.runtime/motion3d/dance; mkdir -p $DIR
+docker exec -w /workspace/clip2rig $C timeout 285 python -m tools.motion3d read --raw $DIR --jobs P1=JOB1,P2=JOB2 --frames 0:150
+docker exec -w /workspace/clip2rig $C timeout 285 python -m tools.motion3d_film --raw $DIR
+python3 -m tools.motion3d write --raw $DIR --name dance --out out/dance3d --stage
+python3 -m tools.motion3d_check --raw $DIR --name dance --out out/dance3d --video-root /workspace/clip2rig=$PWD</code></pre>
+<p>You get two versions. The plain files are true to the picture. The <code>stage</code> files are true to the floor, for a character filmed from new angles. The camera file lists frames you should not use: <a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/motion3d/FIELDS.md">how to read it</a>.</p>
+
+<h2>In Blender</h2>
+<p>File, Import, Motion Capture (.bvh). The 3D files are in centimetres, so set Scale to 0.01.</p>
+
+<h2>How far off the 3D is</h2>
+<p>Measured on five short films that we rendered, so the true 3D is known.</p>
+<div class="scroll" tabindex="0"><table>
+<tr><th>What</th><th>Error</th></tr>
+<tr><td>Joints, hips aligned</td><td class="num">7 to 14 cm</td></tr>
+<tr><td>Drift along the camera's line of sight</td><td class="num">17 to 66 cm</td></tr>
+<tr><td>Hands that touch in the film</td><td class="num">11 to 19 cm apart</td></tr>
+<tr><td>A foot that stands still slides (median)</td><td class="num">0 to 2 cm; in the jump 18 cm</td></tr>
+</table></div>
+<p class="note">The 3D export can lose a travelling camera. In one of these films the camera moved about 5 metres, and the export had it standing still.</p>
+<p>Hands have no fingers, faces are not read, and the motion is not put on a character for you. Tools that do that are listed in <a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/COMPARE.md">the comparison</a>.</p>
+</main>
+<footer>
+  <p>clip2rig is open source under Apache-2.0. The models it runs have licences of their own: <a href="https://github.com/LuuHung247/clip2rig/blob/main/THIRD_PARTY.md">who made what, and what you may sell</a>.</p>
+  <p>In the films: Rain Rig (CC) Blender Foundation | <a href="https://studio.blender.org">studio.blender.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shaded, posed and rendered by us. Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0. Adventurer by <a href="https://quaternius.com">Quaternius</a>, CC0. Motion from the CMU Graphics Lab Motion Capture Database. Lens and horizon by GeoCalib, Veicht et al., ECCV 2024.</p>
+</footer>
+</body>
+</html>

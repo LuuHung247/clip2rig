@@ -1,0 +1,24 @@
+# GPU override for machines with an NVIDIA GPU and the NVIDIA Container Toolkit:
+#   docker compose -f compose.yaml -f compose.gpu.yaml up -d --build
+# Uses the nvidia runtime directly, so it works after `nvidia-ctk runtime
+# configure` plus a daemon reload, without restarting Docker.
+services:
+  api:
+    build:
+      args:
+        TORCH_VARIANT: cu126
+        ONNXRUNTIME: onnxruntime-gpu==1.26.0
+        WITH_FAB: "1"
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,video
+      # FAB leaves about 100 MiB of a 4 GB card free; fixed-size blocks would waste that.
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      # FAB weights, SAM 3D Body config and MHR/G1 assets (docs/fab.md).
+      FAB_WEIGHTS: /workspace/clip2rig/.runtime/fab/weights
+      FAB_HOME: /workspace/clip2rig/.runtime/fab/home_fab
+      # torch.compile and Triton caches survive container restarts: SAM's
+      # encoder then compiles in seconds instead of minutes.
+      TORCHINDUCTOR_CACHE_DIR: /workspace/clip2rig/.runtime/torch-cache/inductor
+      TRITON_CACHE_DIR: /workspace/clip2rig/.runtime/torch-cache/triton

@@ -1,0 +1,21 @@
+{
+  "name": "ui-template-qa",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node run.mjs all",
+    "test:harness": "node --test selftest/evidence.test.mjs && node run.mjs selftest",
+    "test:smoke": "node run.mjs smoke",
+    "test:a11y": "node run.mjs a11y",
+    "test:visual": "node run.mjs visual",
+    "test:all": "node run.mjs all",
+    "scan": "node scan.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0"
+  }
+}

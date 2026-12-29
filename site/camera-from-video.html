@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the camera movement out of a video into Blender | clip2rig</title>
+<meta name="description" content="Extract camera pan, tilt and zoom from a video and load it in Blender, After Effects or Nuke. Open source, with measured results and known limits.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="index.html">clip2rig</a>
+  <nav aria-label="Pages">
+    <a href="video-to-bvh.html">Video to BVH</a>
+    <a href="camera-from-video.html" aria-current=page>Camera</a>
+    <a href="claude-code.html">Claude Code</a>
+    <a href="what-works.html">What works</a>
+    <a href="https://github.com/LuuHung247/clip2rig">GitHub</a>
+  </nav>
+</header>
+<main>
+<h1>Get the camera out of a video</h1>
+<p class="lead">clip2rig finds how the camera pans, tilts and zooms in each shot, with a confidence, and writes it as keys. People and captions are left out of the measurement.</p>
+<pre tabindex="0"><code>python3 tools/rigctl.py upload shot.mp4 --name shot                       # prints a job id
+python3 tools/rigctl.py camera JOB                                        # one line per shot, with warnings
+python3 tools/rigctl.py camera-export JOB --format blender --out camera.py</code></pre>
+<p>Other formats: <code>gltf</code>, <code>aftereffects</code>, <code>nuke</code> (.chan), <code>moho</code>, <code>csv</code>, <code>json</code>. No person has to be rigged for this. The Blender file is a script: open it in the Scripting tab and run it.</p>
+
+<h2>What it says about a shot</h2>
+<ul>
+<li><strong>Flat move</strong>: pan, zoom and roll of the picture.</li>
+<li><strong>Turning camera</strong>: it stands in one place and turns.</li>
+<li><strong>Path in 3D</strong>: it also travels. This is the weakest of the three.</li>
+</ul>
+<p>Where the background shows nothing to hold on to, the camera is held and the frame is marked. It is never made up.</p>
+
+<h2>What we measured</h2>
+<ul>
+<li>32 test cases with known cameras, half of them not used for tuning: direction within 5 degrees in 27.</li>
+<li>Cuts, on edits not used for tuning: 30 of 31 hard cuts found. Slides and dissolves between similar pictures are weak.</li>
+<li>The scale of a travelling shot, in the 15 cases where it can be judged: median error 1.14 times, worst 5.4 times.</li>
+</ul>
+<p class="note">Travelling cameras are not solved well yet. In one of our test films the camera moved about 5 metres, and the 3D export for people had it standing still. Check such shots by eye.</p>
+<p><a href="https://github.com/LuuHung247/clip2rig/blob/main/docs/METHOD.md#8-the-camera">How it works, step by step</a></p>
+</main>
+<footer>
+  <p>clip2rig is open source under Apache-2.0. The models it runs have licences of their own: <a href="https://github.com/LuuHung247/clip2rig/blob/main/THIRD_PARTY.md">who made what, and what you may sell</a>.</p>
+  <p>In the films: Rain Rig (CC) Blender Foundation | <a href="https://studio.blender.org">studio.blender.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, shaded, posed and rendered by us. Security Bot Rig (CC-BY) Blender Foundation | studio.blender.org, CC BY 4.0. Adventurer by <a href="https://quaternius.com">Quaternius</a>, CC0. Motion from the CMU Graphics Lab Motion Capture Database. Lens and horizon by GeoCalib, Veicht et al., ECCV 2024.</p>
+</footer>
+</body>
+</html>

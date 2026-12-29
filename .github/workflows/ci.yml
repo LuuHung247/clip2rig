@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install ruff==0.17.8
+      - run: ruff check --output-format=github .
+
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.9"
+          cache: pip
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 libgles2
+      # No model weights and no card: tests that need them say so as skipped.
+      - name: Python packages
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1+cpu
+          pip install -r requirements.txt onnxruntime==1.32.0 tqdm==4.70.1
+          pip install --no-deps rtmlib==0.0.16 transnetv2-pytorch==1.0.5
+          # its wheel also installs a top-level tests package, which would hide ours
+          rm -rf "$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')/tests"
+      # One process a file, as some of them patch the server module.
+      - name: Tests
+        env:
+          # As in the dev container: importing the server starts no thread that outlives a test.
+          CLIP2RIG_RELOAD: "1"
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          export LOGS="$RUNNER_TEMP/logs"
+          mkdir "$LOGS"
+          failed=0
+          printf '%s\n' tests/test_*.py | xargs -P4 -I{} sh -c '
+            name=$(basename "$1" .py)
+            timeout 900 python -W ignore -m unittest -v "tests.$name" >"$LOGS/$name.log" 2>&1 && exit
+            touch "$LOGS/$name.failed"
+            exit 1
+          ' sh {} || failed=1
+          for mark in "$LOGS"/*.failed; do
+            [ -e "$mark" ] || continue
+            echo "::group::${mark##*/}"
+            cat "${mark%.failed}.log"
+            echo "::endgroup::"
+          done
+          echo "Tests run: $(cat "$LOGS"/*.log | awk '/^Ran [0-9]+ test/ {n += $2} END {print n}')"
+          echo "Skipped, by reason:"
+          grep -ho "skipped ['\"].*" "$LOGS"/*.log | sort | uniq -c | sort -rn || true
+          exit $failed
+
+  ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci
+      - run: npm run check

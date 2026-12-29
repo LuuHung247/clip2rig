@@ -1,0 +1,17 @@
+{
+  "routes": [
+    {
+      "name": "contact",
+      "path": "/contact",
+      "heading": "Contact us",
+      "steps": [
+        { "action": "fill", "target": { "role": "textbox", "name": "Email" }, "value": "demo@example.com" },
+        {
+          "action": "click",
+          "target": { "role": "button", "name": "Send request" },
+          "expect": { "target": { "role": "status" }, "text": "Request received" }
+        }
+      ]
+    }
+  ]
+}

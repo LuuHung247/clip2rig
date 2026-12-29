@@ -1,0 +1,11 @@
+/* The answers in the quality panel; loaded with its lazy chunk. */
+.quality ul { max-height: 420px; }
+.quality li[data-answer=dismissed] > button:first-child { color: var(--muted); }
+.quality .answers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.quality li .answers button, .quality .answered button { min-height: 30px; padding: 0 10px; border: 1px solid #494359; border-radius: 6px; background: #272431; color: #f3f1f7; text-decoration: none; transition: background 140ms ease, border-color 140ms ease, transform 110ms ease; }
+.quality li .answers button:hover, .quality .answered button:hover { background: #353041; border-color: #514862; }
+.quality li .answers button:active, .quality .answered button:active { transform: translateY(1px); }
+.quality li .answers button[aria-pressed=true] { background: #372c50; border-color: var(--accent); }
+.quality .answers .who { color: var(--muted); }
+.quality .answered { margin-top: 8px; font-size: .82rem; }
+.quality .answered button { margin-left: 8px; }

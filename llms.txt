@@ -1,0 +1,23 @@
+# clip2rig
+
+> Open-source video to rig for Blender: rig a whole film, cuts included; every person keeps one rig, every guess shows. Your coding agent runs it; out come motion (BVH motion capture, glTF) and camera pan, tilt and zoom. Who is who across cuts is decided by the agent on contact sheets; people who look alike still get mixed up. Output is skeletons, not characters. Runs on your own machine (Linux, Docker, NVIDIA card with 4 GB). Command line, MCP server, plugin for Claude Code and Codex. Results made with the optional FAB weights are for non-commercial use only.
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): where an agent starts, and the rules for agents that change the code
+- [skills/clip2rig/SKILL.md](skills/clip2rig/SKILL.md): the full route for Claude Code and Codex, exit codes, rules
+- [README.md](README.md): install, outputs, what works and what does not
+- [docs/motion3d/README.md](docs/motion3d/README.md): 3D people and the film camera in Blender, and as BVH
+- [docs/motion3d/FIELDS.md](docs/motion3d/FIELDS.md): fields of the 3D files, and which frames not to use
+- [docs/interchange/FORMAT.md](docs/interchange/FORMAT.md): motion.json, the format every export is made from
+
+## Optional
+
+- [docs/METHOD.md](docs/METHOD.md): how it works, measurements, what still fails
+- [docs/COMPARE.md](docs/COMPARE.md): other tools for motion from video, and when to take them
+- [docs/WHAT-FAILED.md](docs/WHAT-FAILED.md): ideas measured and dropped, with numbers
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the code: packages, state, caches, where to add a format or a check
+- [THIRD_PARTY.md](THIRD_PARTY.md): licences of models and libraries, commercial use
+- [docs/fab.md](docs/fab.md): getting the FAB weights
+- [docs/clean.md](docs/clean.md): remove logos and captions from a video
+- [CONTRIBUTING.md](CONTRIBUTING.md): changing this code
