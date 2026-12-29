@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22.22.0-bookworm-slim AS ui-dev
+FROM node:22.24.0-bookworm-slim AS ui-dev
 
 WORKDIR /app/ui
 COPY --chown=node:node ui/package.json ui/package-lock.json ui/.npmrc ./
@@ -10,7 +10,7 @@ EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 
-FROM python:3.13.9-slim-bookworm AS api-dev
+FROM python:3.13.18-slim-bookworm AS api-dev
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
